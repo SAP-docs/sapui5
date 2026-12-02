@@ -30,10 +30,10 @@ jobs:
 
     - id: checkout_repo
       name: Check out the repository content
-      uses: actions/checkout@v3
+      uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
 
     - id: check_files_changed
-      uses: dorny/paths-filter@v2
+      uses: dorny/paths-filter@4512585405083f25c027a35db413c2b3b9006d50 # v2
       with:
         list-files: 'escape'
         filters: |
