@@ -28,9 +28,18 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
 
-    - id: checkout_repo
-      name: Check out the repository content
+    - id: checkout_pr
+      name: Check out the PR content (docs data)
       uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+
+    - id: checkout_tooling
+      name: Check out the base branch (trusted workflow tooling)
+      uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+      with:
+        ref: ${{ github.base_ref }}
+        path: .base
+        sparse-checkout: .github/workflows/markdownlint
+        sparse-checkout-cone-mode: false
 
     - id: check_files_changed
       uses: dorny/paths-filter@4512585405083f25c027a35db413c2b3b9006d50 # v2
@@ -42,7 +51,7 @@ jobs:
 
     - id: add_matcher
       name: Add the matcher for markdownlint style message output
-      run: "echo ::add-matcher::.github/workflows/markdownlint/problem-matcher.json"
+      run: "echo ::add-matcher::.base/.github/workflows/markdownlint/problem-matcher.json"
 
     - id: install_linter
       name: Install linting tool, custom rule and rule helpers
@@ -57,7 +66,7 @@ jobs:
       name: Run linter with specific rules, on the docs/ content
       run: |
         npx markdownlint \
-          --config .github/workflows/markdownlint/config.yaml \
-          --rules .github/workflows/markdownlint/md901 \
+          --config .base/.github/workflows/markdownlint/config.yaml \
+          --rules .base/.github/workflows/markdownlint/md901 \
           --rules markdownlint-rule-titlecase \
           ${{ steps.check_files_changed.outputs.changed_files }}
