@@ -41,14 +41,14 @@ jobs:
 
       - id: token_gen
         name: Generate app installation token
-        uses: machine-learning-apps/actions-app-token@0.21
+        uses: machine-learning-apps/actions-app-token@b5f0e20a640a9d046e57e5cbbb60159c18c2078c # 0.21
         with:
           APP_PEM: ${{ secrets.SAP_CODOC_APP_PEM_BASE64 }}
           APP_ID: ${{ secrets.SAP_CODOC_APP_ID }}
 
       - id: checkout
         name: Check out the repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
         with:
           token: ${{ steps.token_gen.outputs.app_token }}
 
